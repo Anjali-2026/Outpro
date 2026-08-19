@@ -20,13 +20,13 @@ const PORT = process.env.PORT || 5000;
 mongoose
 .connect(process.env.MONGO_URI)
 .then(()=>{
-console.log("MongoDB connected successfully");
+  console.log("MongoDB connected successfully");
 })
 .catch((error)=>{
-  console.log("MongoDB connection error");
+  console.log("MongoDB connection error:", error.message);
 });
 
 
-app.listen(PORT,"0,0,0,0" , ()=> {
-  console.log(`Server running on http://localhost:${PORT}`);
+app.listen(PORT, "0.0.0.0" , ()=> {
+  console.log(`Server running on port ${PORT}`);
 });
