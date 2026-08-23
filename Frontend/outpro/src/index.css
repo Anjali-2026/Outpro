@@ -487,8 +487,11 @@ button{
 }
 
 .features-page {
+  min-height: 100vh;
+  height: auto;
   font-family: 'Inter', sans-serif;
   background: #a0c7ef;
+  overflow: visible;
 }
 
 .features-hero {
@@ -534,6 +537,7 @@ button{
   border: 1px solid #e5e7eb;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
   transition: 0.3s ease;
+  overflow: visible;
 }
 
 .feature-box:hover {
@@ -1448,4 +1452,51 @@ button{
 .logout-btn:hover {
   background: #2563eb;
   transform: translateY(-2px);
+}
+
+.leads-page {
+  min-height: 100vh;
+  padding: 60px 20px;
+  background: #f5f7fb;
+}
+
+.leads-container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.leads-container h1 {
+  font-size: 32px;
+  color: #172554;
+  margin-bottom: 10px;
+}
+
+.leads-container > p {
+  color: #64748b;
+  font-size: 16px;
+  margin-bottom: 35px;
+}
+
+.leads-card {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  max-width: 350px;
+}
+
+.leads-card h2 {
+  color: #334155;
+  margin-bottom: 15px;
+}
+
+.leads-number {
+  font-size: 42px;
+  font-weight: 700;
+  color: #2563eb;
+  margin-bottom: 10px;
+}
+
+.leads-card p {
+  color: #64748b;
 }

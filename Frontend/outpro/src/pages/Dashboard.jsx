@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 function Dashboard() {
+
+  const navigate = useNavigate();
     const handleLogout = () => {
   localStorage.removeItem("user");
   window.location.href = "/login";
@@ -12,10 +15,16 @@ function Dashboard() {
   useEffect(() => {
     const storedUser = localStorage.getItem("user");
 
-    if (storedUser) {
-      setUser(JSON.parse(storedUser));
+    if (!storedUser) {
+      navigate("/login");
+      return;
+      
     }
-  }, []);
+    
+    setUser(JSON.parse(storedUser));
+  }, [navigate]);
+
+  
 
   return (
     <div className="dashboard-page">
@@ -35,7 +44,9 @@ function Dashboard() {
 
         <div className="dashboard-cards">
 
-          <div className="dashboard-card">
+          <div className="dashboard-card"
+          onClick={()=>navigate("/leads")}
+          style={{cursor:"pointer"}}>
             <div className="number">12</div>
             <h3>Leads Generated</h3>
             <p>
@@ -60,6 +71,8 @@ function Dashboard() {
           </div>
 
         </div>
+
+        
 
       </div>
     </div>
